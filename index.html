@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pl" data-palette="champagne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iconic Home — Beyond Smart Living</title>
+  <meta name="description" content="Iconic Home — Beyond smart living. An extraordinary home deserves extraordinary intelligence. Official Home Assistant integration &amp; add-ons by Insight Frame P.S.A.">
+  <meta property="og:title" content="Iconic Home — Beyond Smart Living">
+  <meta property="og:description" content="An extraordinary home deserves extraordinary intelligence. Official Home Assistant ecosystem by Insight Frame P.S.A.">
+  <meta property="og:url" content="https://iconichome.io">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#090807">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root {
+      --ih-bg: #090807;
+      --ih-surface: rgba(18, 17, 16, 0.84);
+      --ih-surface-soft: rgba(255, 255, 255, 0.045);
+      --ih-border: rgba(216, 188, 150, 0.25);
+      --ih-border-strong: rgba(216, 188, 150, 0.48);
+      --ih-text: #f6f3ee;
+      --ih-muted: #c8c0b4;
+      --ih-subtle: rgba(246, 243, 238, 0.46);
+      --ih-accent: #d8bc96;
+      --ih-accent-bright: #f3e0c2;
+      --ih-accent-ink: #120f0c;
+      --ih-grid-line: rgba(216, 188, 150, 0.042);
+      --ih-aurora: rgba(216, 188, 150, 0.24);
+      --ih-aurora-sec: rgba(180, 148, 108, 0.10);
+      --ih-glow: rgba(216, 188, 150, 0.30);
+    }
+
+    html[data-palette="rose_copper"] {
+      --ih-bg: #0d0809;
+      --ih-surface: rgba(23, 16, 18, 0.85);
+      --ih-border: rgba(217, 146, 116, 0.26);
+      --ih-border-strong: rgba(217, 146, 116, 0.48);
+      --ih-accent: #d99274;
+      --ih-accent-bright: #f4cab7;
+      --ih-grid-line: rgba(217, 146, 116, 0.044);
+      --ih-aurora: rgba(217, 146, 116, 0.25);
+      --ih-glow: rgba(217, 146, 116, 0.30);
+    }
+
+    html[data-palette="aman"] {
+      --ih-bg: #070b09;
+      --ih-surface: rgba(15, 21, 18, 0.85);
+      --ih-border: rgba(189, 209, 182, 0.25);
+      --ih-border-strong: rgba(189, 209, 182, 0.46);
+      --ih-accent: #bdd1b6;
+      --ih-accent-bright: #e4f0e0;
+      --ih-grid-line: rgba(189, 209, 182, 0.042);
+      --ih-aurora: rgba(174, 204, 168, 0.24);
+      --ih-glow: rgba(189, 209, 182, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--ih-bg);
+      color: var(--ih-text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 420ms ease, color 420ms ease;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 76px 20px 36px;
+      overflow-x: hidden;
+    }
+
+    /* Iconic Home Sanctuary Room-Panel Backdrop (CAD Micro-Grid + Warm 3400K Aurora) */
+    .ih-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(88% 58% at 50% -6%, var(--ih-aurora) 0%, transparent 68%),
+        radial-gradient(48% 38% at 84% 20%, var(--ih-aurora-sec) 0%, transparent 72%),
+        var(--ih-bg);
+    }
+
+    .ih-backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--ih-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.026) 1px, transparent 1px);
+      background-size: 36px 36px;
+      -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 18%, transparent 82%);
+      mask-image: radial-gradient(ellipse 82% 72% at 50% 34%, #000 18%, transparent 82%);
+    }
+
+    /* Subtle corner controls (Ambient Palette + EN/PL) */
+    .ih-corner-bar {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: 20px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ih-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(18, 17, 16, 0.72);
+      border: 1px solid var(--ih-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .ih-swatch {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      opacity: 0.65;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+    .ih-swatch.is-active { opacity: 1; transform: scale(1.18); box-shadow: 0 0 10px var(--ih-glow); }
+    .ih-swatch--champagne { background: #d8bc96; }
+    .ih-swatch--rose { background: #d99274; }
+    .ih-swatch--aman { background: #bdd1b6; }
+
+    .ih-lang {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(18, 17, 16, 0.72);
+      border: 1px solid var(--ih-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .ih-lang button {
+      border: 0;
+      background: transparent;
+      color: var(--ih-muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ih-lang button.is-active {
+      background: var(--ih-accent);
+      color: var(--ih-accent-ink);
+    }
+
+    /* Main Centered Room-Panel / Login Shell */
+    .ih-shell {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 510px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    /* Brand Lockup + Luminous Orb */
+    .ih-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 8px 18px 8px 10px;
+      border-radius: 18px;
+      background: rgba(18, 17, 16, 0.64);
+      border: 1px solid var(--ih-border);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.48), 0 0 32px rgba(216, 188, 150, 0.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .ih-crest svg { width: 40px; height: 40px; flex-shrink: 0; }
+    .ih-crest-word { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.06; }
+    .ih-crest-word strong { font-size: 14px; font-weight: 700; letter-spacing: 0.24em; color: var(--ih-text); }
+    .ih-crest-word span { font-size: 9.5px; font-weight: 600; letter-spacing: 0.36em; color: var(--ih-accent); margin-top: 3px; }
+
+    .ih-hero-copy h1 {
+      font-size: clamp(28px, 5vw, 38px);
+      font-weight: 650;
+      letter-spacing: -0.028em;
+      line-height: 1.14;
+      color: var(--ih-text);
+      margin-bottom: 8px;
+    }
+
+    .ih-hero-copy p {
+      font-size: 15px;
+      color: var(--ih-muted);
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    /* Ambient Room-State Pill (matching the Sanctuary stage pill) */
+    .ih-ambient-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--ih-border);
+      background: rgba(216, 188, 150, 0.07);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ih-accent-bright);
+    }
+
+    .ih-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ih-accent);
+      box-shadow: 0 0 10px var(--ih-accent);
+    }
+
+    /* Center Sanctuary / Login Card */
+    .ih-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      text-align: left;
+      padding: clamp(24px, 5vw, 34px);
+      border-radius: 26px;
+      background: var(--ih-surface);
+      border: 1px solid var(--ih-border);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      box-shadow:
+        0 34px 86px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ih-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--ih-accent), transparent);
+    }
+
+    .ih-card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ih-accent);
+    }
+
+    .ih-badge-ver {
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--ih-border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ih-muted);
+    }
+
+    .ih-card h2 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: var(--ih-text);
+    }
+
+    .ih-card-desc {
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--ih-muted);
+    }
+
+    .ih-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .ih-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--ih-accent-bright) 0%, var(--ih-accent) 100%);
+      color: var(--ih-accent-ink);
+      font-size: 14.5px;
+      font-weight: 650;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 24px rgba(216, 188, 150, 0.18);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .ih-btn-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+
+    .ih-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .ih-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--ih-surface-soft);
+      border: 1px solid var(--ih-border);
+      color: var(--ih-text);
+      font-size: 13px;
+      font-weight: 550;
+      text-decoration: none;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.16s ease;
+    }
+    .ih-btn-secondary:hover {
+      border-color: var(--ih-border-strong);
+      background: rgba(216, 188, 150, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .ih-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin: 2px 0;
+    }
+
+    .ih-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ih-subtle);
+    }
+
+    .ih-card-foot a {
+      color: var(--ih-accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .ih-card-foot a:hover { text-decoration: underline; }
+
+    .ih-footer {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ih-subtle);
+    }
+
+    [data-lang="pl"] { display: none; }
+    html[lang="pl"] [data-lang="en"] { display: none; }
+    html[lang="pl"] [data-lang="pl"] { display: revert; }
+
+    @media (max-width: 460px) {
+      .ih-secondary-row { grid-template-columns: 1fr; }
+      body { padding-top: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ih-backdrop" aria-hidden="true"></div>
+
+  <div class="ih-corner-bar">
+    <div class="ih-swatches" role="group" aria-label="Ambient palette">
+      <button type="button" class="ih-swatch ih-swatch--champagne is-active" title="Champagne 3400K" onclick="setPalette('champagne', this)"></button>
+      <button type="button" class="ih-swatch ih-swatch--rose" title="Rose Copper" onclick="setPalette('rose_copper', this)"></button>
+      <button type="button" class="ih-swatch ih-swatch--aman" title="Aman Sage" onclick="setPalette('aman', this)"></button>
+    </div>
+    <div class="ih-lang" role="group" aria-label="Language">
+      <button type="button" id="btn-pl" onclick="setLang('pl')">PL</button>
+      <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+
+  <main class="ih-shell">
+    <div class="ih-crest" aria-label="Iconic Home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="c-aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ebd2ad" stop-opacity="0.45"/>
+            <stop offset="65%" stop-color="#d8bc96" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#d8bc96" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="c-beam" x1="24" y1="7" x2="24" y2="41" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#d8bc96" stop-opacity="0.4"/>
+            <stop offset="50%" stop-color="#fff4e0"/>
+            <stop offset="100%" stop-color="#d8bc96" stop-opacity="0.4"/>
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#121110"/>
+        <rect x="2.5" y="2.5" width="43" height="43" rx="11.5" stroke="#d8bc96" stroke-opacity="0.42"/>
+        <circle cx="24" cy="24" r="18" fill="url(#c-aura)"/>
+        <rect x="11" y="11" width="8.5" height="26" rx="2.4" stroke="#f5f1eb" stroke-width="1.9" fill="#171614"/>
+        <rect x="28.5" y="11" width="8.5" height="26" rx="2.4" stroke="#f5f1eb" stroke-width="1.9" fill="#171614"/>
+        <line x1="24" y1="8.5" x2="24" y2="39.5" stroke="url(#c-beam)" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div class="ih-crest-word">
+        <strong>ICONIC</strong>
+        <span>HOME</span>
+      </div>
+    </div>
+
+    <div class="ih-hero-copy">
+      <h1 data-lang="pl">Ponad zwykły smart home.</h1>
+      <h1 data-lang="en">Beyond smart living.</h1>
+      <p data-lang="pl">Wyjątkowy dom zasługuje na wyjątkową inteligencję.</p>
+      <p data-lang="en">An extraordinary home deserves extraordinary intelligence.</p>
+    </div>
+
+    <div class="ih-ambient-pill">
+      <span class="ih-dot" aria-hidden="true"></span>
+      <span data-lang="pl">Iconic czuwa · Rytuały światła i cicha opieka nad domem</span>
+      <span data-lang="en">Iconic Sanctuary · Circadian light &amp; quiet home stewardship</span>
+    </div>
+
+    <section class="ih-card" aria-label="Home Assistant Connection">
+      <div class="ih-card-eyebrow">
+        <span data-lang="pl">✦ POŁĄCZ SWÓJ HOME ASSISTANT</span>
+        <span data-lang="en">✦ CONNECT YOUR HOME ASSISTANT</span>
+        <span class="ih-badge-ver">v1.0.0 · Verified</span>
+      </div>
+
+      <h2 data-lang="pl">Zainstaluj oficjalny dodatek Iconic Home jednym kliknięciem</h2>
+      <h2 data-lang="en">Install the official Iconic Home integration in one click</h2>
+
+      <p class="ih-card-desc" data-lang="pl">
+        Bez ręcznego kopiowania plików i bez generowania tokenów. Po zainstalowaniu zatwierdź bezpieczne parowanie Ed25519 bezpośrednio w przeglądarce.
+      </p>
+      <p class="ih-card-desc" data-lang="en">
+        Zero manual file copying and zero access tokens. Install via Home Assistant Add-on Store or HACS, then approve Ed25519 pairing right in your browser.
+      </p>
+
+      <div class="ih-actions">
+        <a class="ih-btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ficonichome%2Faddons" target="_blank" rel="noopener noreferrer">
+          <span data-lang="pl">Zainstaluj dodatek w Home Assistant ↗</span>
+          <span data-lang="en">Add Official HAOS Add-on ↗</span>
+        </a>
+
+        <div class="ih-secondary-row">
+          <a class="ih-btn-secondary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=iconichome&amp;repository=home-assistant&amp;category=integration" target="_blank" rel="noopener noreferrer">
+            <span data-lang="pl">Przez HACS / Marketplace ↗</span>
+            <span data-lang="en">Via HACS / Marketplace ↗</span>
+          </a>
+          <a class="ih-btn-secondary" href="https://my.home-assistant.io/redirect/config_flow_start/?domain=iconic_home" target="_blank" rel="noopener noreferrer">
+            <span data-lang="pl">Sparuj w przeglądarce ↗</span>
+            <span data-lang="en">Pair in Browser ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="ih-divider"></div>
+
+      <div class="ih-card-foot">
+        <span data-lang="pl">Panel Rezydencji (wczesny dostęp na zaproszenie)</span>
+        <span data-lang="en">Sanctuary Panel (private early access)</span>
+        <a href="https://github.com/iconichome" target="_blank" rel="noopener noreferrer">GitHub @iconichome ↗</a>
+      </div>
+    </section>
+
+    <footer class="ih-footer">
+      Iconic Home · Insight Frame P.S.A.
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var l = lang === 'pl' ? 'pl' : 'en';
+      document.documentElement.lang = l;
+      document.getElementById('btn-pl').classList.toggle('is-active', l === 'pl');
+      document.getElementById('btn-en').classList.toggle('is-active', l === 'en');
+      try { localStorage.setItem('ih_wiz_lang', l); } catch (_) {}
+    }
+    function setPalette(pal, btn) {
+      document.documentElement.setAttribute('data-palette', pal);
+      document.querySelectorAll('.ih-swatch').forEach(function (el) { el.classList.remove('is-active'); });
+      if (btn) btn.classList.add('is-active');
+      try { localStorage.setItem('ih_wiz_pal', pal); } catch (_) {}
+    }
+    (function () {
+      var lang = 'en';
+      try {
+        var saved = localStorage.getItem('ih_wiz_lang');
+        if (saved === 'pl' || saved === 'en') {
+          lang = saved;
+        } else if ((navigator.language || '').toLowerCase().indexOf('pl') === 0) {
+          lang = 'pl';
+        }
+        var pal = localStorage.getItem('ih_wiz_pal');
+        if (pal === 'rose_copper' || pal === 'aman' || pal === 'champagne') {
+          var idx = pal === 'rose_copper' ? 1 : (pal === 'aman' ? 2 : 0);
+          setPalette(pal, document.querySelectorAll('.ih-swatch')[idx]);
+        }
+      } catch (_) {}
+      setLang(lang);
+    })();
+  </script>
+</body>
+</html>

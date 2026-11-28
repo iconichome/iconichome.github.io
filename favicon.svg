@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ebd2ad" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#d8bc96" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#d8bc96" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="24" y1="7" x2="24" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8bc96" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#fff3de"/>
+      <stop offset="100%" stop-color="#d8bc96" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="#0d0c0b"/>
+  <rect x="2.5" y="2.5" width="43" height="43" rx="11.5" stroke="#d8bc96" stroke-opacity="0.38"/>
+  <circle cx="24" cy="24" r="18" fill="url(#aura)"/>
+  <rect x="11" y="11" width="8.5" height="26" rx="2.4" stroke="#f5f1eb" stroke-width="1.9" fill="#171614" fill-opacity="0.75"/>
+  <rect x="28.5" y="11" width="8.5" height="26" rx="2.4" stroke="#f5f1eb" stroke-width="1.9" fill="#171614" fill-opacity="0.75"/>
+  <line x1="24" y1="8.5" x2="24" y2="39.5" stroke="url(#beam)" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
